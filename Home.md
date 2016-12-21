@@ -106,9 +106,7 @@ dependencies {
     compile('org.apache.commons:commons-lang3:3.4')
     compile('commons-collections:commons-collections:3.2.2')
     
-    //swagger jars
-    compile("io.springfox:springfox-swagger2:2.5.0")
-    compile("io.springfox:springfox-swagger-ui:2.5.0")
+    
     
    
     
@@ -192,7 +190,12 @@ unitTest.dependsOn test
 /******************End*********************/ 
 
 
+@SpringBootApplication is a convenience annotation that adds all of the following:
 
+@Configuration tags the class as a source of bean definitions for the application context.
+@EnableAutoConfiguration tells Spring Boot to start adding beans based on classpath settings, other beans, and various property settings.
+Normally you would add @EnableWebMvc for a Spring MVC app, but Spring Boot adds it automatically when it sees spring-webmvc on the classpath. This flags the application as a web application and activates key behaviors such as setting up a DispatcherServlet.
+@ComponentScan tells Spring to look for other components, configurations, and services in the the hello package, allowing it to find the controllers.
 
 
 
